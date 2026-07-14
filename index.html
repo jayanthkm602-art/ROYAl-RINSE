@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Rinse Car Wash — Premium Shine. Every Time.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B2545;
+    --navy-deep: #071A33;
+    --navy-mid: #12335f;
+    --gold: #C9A24B;
+    --gold-light: #E7CE8C;
+    --cream: #F8F5EC;
+    --ink: #10151F;
+    --white: #FFFFFF;
+    --line: rgba(201,162,75,0.28);
+    --shadow: 0 20px 50px -20px rgba(7,26,51,0.45);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,h4{font-family:'Cinzel', serif; font-weight:700; line-height:1.15; color:var(--navy);}
+  .eyebrow{
+    font-family:'Manrope', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--gold);
+  }
+  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    background:transparent;
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  header.site-nav.scrolled{
+    background:rgba(7,26,51,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px -14px rgba(0,0,0,0.5);
+    padding:10px 28px;
+  }
+  .nav-brand{display:flex; align-items:center; gap:10px;}
+  .nav-brand img{height:42px; width:auto; filter:brightness(1.1);}
+  .nav-brand span{font-family:'Cinzel',serif; font-weight:700; color:var(--white); font-size:1.05rem; letter-spacing:0.02em;}
+  nav.nav-links{display:flex; align-items:center; gap:34px;}
+  nav.nav-links a{
+    color:rgba(255,255,255,0.82); font-size:0.86rem; font-weight:600;
+    letter-spacing:0.02em; position:relative; padding:4px 0;
+  }
+  nav.nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background:var(--gold); transition:width .25s ease;
+  }
+  nav.nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:0.85rem;
+    letter-spacing:0.03em; padding:13px 26px; border-radius:2px;
+    cursor:pointer; border:1px solid transparent; transition:all .25s ease;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-light); transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(201,162,75,0.6);}
+  .btn-outline{background:transparent; border-color:rgba(255,255,255,0.5); color:var(--white);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+  .nav-cta{display:none;}
+  @media (min-width:881px){ .nav-cta{display:inline-flex;} }
+
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .hamburger span{width:24px; height:2px; background:var(--white); display:block;}
+  @media (max-width:880px){
+    nav.nav-links{
+      position:fixed; inset:0; top:0; background:var(--navy-deep);
+      flex-direction:column; justify-content:center; gap:28px;
+      transform:translateY(-100%); transition:transform .35s ease; z-index:99;
+    }
+    nav.nav-links.open{transform:translateY(0);}
+    nav.nav-links a{font-size:1.3rem; color:var(--white);}
+    .hamburger{display:flex; z-index:101;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 0%, #10305c 0%, var(--navy) 42%, var(--navy-deep) 100%);
+    overflow:hidden; text-align:center; padding-top:120px;
+  }
+  .hero-arc{position:absolute; inset:0; width:100%; height:100%; opacity:0.9; pointer-events:none;}
+  .hero-arc path{
+    fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    animation:draw 2.4s ease forwards .3s;
+  }
+  .hero-arc path.dim{stroke:rgba(231,206,140,0.28); animation-delay:.6s;}
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+
+  .hero-inner{position:relative; z-index:2; max-width:760px; padding:0 24px;}
+  .hero-logo{width:150px; margin:0 auto 18px; opacity:0; animation:fadeUp .8s ease forwards .1s;}
+  .hero h1{
+    color:var(--white); font-size:clamp(2.1rem, 5vw, 3.4rem); letter-spacing:0.01em;
+    opacity:0; animation:fadeUp .8s ease forwards .35s;
+  }
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero .tagline{
+    font-family:'Cinzel',serif; color:var(--gold-light); font-size:1.05rem;
+    letter-spacing:0.06em; margin-top:10px;
+    opacity:0; animation:fadeUp .8s ease forwards .5s;
+  }
+  .hero p.lede{
+    color:rgba(255,255,255,0.78); max-width:560px; margin:22px auto 0; font-size:1rem;
+    opacity:0; animation:fadeUp .8s ease forwards .65s;
+  }
+  .hero-checks{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px 14px; margin:30px auto 0; max-width:640px;
+    opacity:0; animation:fadeUp .8s ease forwards .8s;
+  }
+  .hero-checks span{
+    font-size:0.78rem; color:var(--white); background:rgba(255,255,255,0.07);
+    border:1px solid rgba(201,162,75,0.35); padding:8px 14px; border-radius:100px;
+  }
+  .hero-checks span::before{content:"✓ "; color:var(--gold);}
+  .hero-cta{margin-top:34px; opacity:0; animation:fadeUp .8s ease forwards .95s;}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-arc path, .hero-logo, .hero h1, .hero .tagline, .hero p.lede, .hero-checks, .hero-cta{
+      animation:none !important; opacity:1 !important; stroke-dashoffset:0 !important;
+    }
+  }
+
+  .scroll-cue{position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:2;}
+  .scroll-cue span{
+    display:block; width:1px; height:40px; background:linear-gradient(var(--gold), transparent);
+    animation:scrollcue 1.8s ease infinite;
+  }
+  @keyframes scrollcue{ 0%{opacity:0; transform:scaleY(0.4); transform-origin:top;} 40%{opacity:1;} 100%{opacity:0; transform:scaleY(1); transform-origin:top;} }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{text-align:center; max-width:620px; margin:0 auto 56px;}
+  .section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem); margin-top:10px;}
+  .section-head p{color:#4b5468; margin-top:14px; font-size:0.98rem;}
+  .rule{
+    width:64px; height:1px; background:var(--gold); margin:0 auto;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--cream);}
+  .about-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;}
+  @media (max-width:880px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+  .about-text h2{font-size:clamp(1.6rem,3.4vw,2.2rem); margin-bottom:18px;}
+  .about-text p{color:#4b5468; margin-bottom:14px;}
+  .about-text p.pull{
+    font-family:'Cinzel',serif; color:var(--navy); font-size:1.05rem; margin-top:20px;
+  }
+  .crest-frame{
+    position:relative; aspect-ratio:1/1; border:1px solid var(--line); border-radius:4px;
+    display:flex; align-items:center; justify-content:center; background:var(--white);
+  }
+  .crest-frame img{width:58%;}
+  .photo-note{
+    margin-top:14px; font-size:0.78rem; color:#8a8f9b; text-align:center; font-style:italic;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--navy-deep); color:var(--white);}
+  .services .section-head h2{color:var(--white);}
+  .services .section-head p{color:rgba(255,255,255,0.65);}
+  .pricing-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  @media (max-width:1000px){ .pricing-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .pricing-grid{grid-template-columns:1fr;} }
+  .plan{
+    background:var(--navy); border:1px solid rgba(201,162,75,0.22); border-radius:4px;
+    padding:34px 26px; display:flex; flex-direction:column; position:relative;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .plan:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .plan.featured{border-color:var(--gold); box-shadow:0 25px 50px -20px rgba(201,162,75,0.35);}
+  .plan.featured::before{
+    content:"MOST BOOKED"; position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:var(--navy-deep); font-size:0.62rem; font-weight:800;
+    letter-spacing:0.1em; padding:5px 12px; border-radius:100px;
+  }
+  .plan .tier{font-family:'Cinzel',serif; color:var(--gold); font-size:0.85rem; letter-spacing:0.12em;}
+  .plan h3{color:var(--white); font-size:1.25rem; margin:8px 0 4px;}
+  .plan .price{font-family:'Cinzel',serif; font-size:2rem; color:var(--gold-light); margin-bottom:18px;}
+  .plan .price sup{font-size:0.9rem; margin-right:2px;}
+  .plan ul{flex:1; margin-bottom:24px;}
+  .plan ul li{
+    font-size:0.86rem; color:rgba(255,255,255,0.78); padding:7px 0;
+    border-top:1px solid rgba(255,255,255,0.08); display:flex; gap:8px;
+  }
+  .plan ul li:first-child{border-top:none;}
+  .plan ul li::before{content:"◆"; color:var(--gold); font-size:0.55rem; margin-top:5px;}
+  .plan .btn{width:100%;}
+
+  /* ---------- WHY ---------- */
+  .why{background:var(--cream);}
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media (max-width:880px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{
+    background:var(--white); border:1px solid var(--line); border-radius:4px; padding:30px 26px;
+    transition:box-shadow .3s ease, transform .3s ease;
+  }
+  .why-card:hover{box-shadow:var(--shadow); transform:translateY(-4px);}
+  .why-card .icon{
+    width:44px; height:44px; border-radius:50%; background:var(--navy);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .why-card .icon svg{width:22px; height:22px; stroke:var(--gold); fill:none;}
+  .why-card h4{font-size:1.05rem; margin-bottom:8px;}
+  .why-card p{font-size:0.88rem; color:#586074;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--navy); color:var(--white); position:relative;}
+  .how .section-head h2{color:var(--white);}
+  .how .section-head p{color:rgba(255,255,255,0.65);}
+  .steps{display:flex; gap:0; position:relative;}
+  .steps::before{
+    content:""; position:absolute; top:26px; left:6%; right:6%; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+  }
+  @media (max-width:880px){ .steps{flex-direction:column; gap:34px;} .steps::before{display:none;} }
+  .step{flex:1; text-align:center; padding:0 12px; position:relative;}
+  .step .num{
+    width:52px; height:52px; border-radius:50%; background:var(--navy-deep); border:1px solid var(--gold);
+    color:var(--gold-light); font-family:'Cinzel',serif; font-weight:700; font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px; position:relative; z-index:1;
+  }
+  .step h4{color:var(--white); font-size:1rem; margin-bottom:8px;}
+  .step p{font-size:0.84rem; color:rgba(255,255,255,0.62);}
+
+  /* ---------- OFFER ---------- */
+  .offer{
+    background:linear-gradient(120deg, var(--gold-light), var(--gold));
+    padding:52px 0; text-align:center;
+  }
+  .offer .wrap{display:flex; flex-direction:column; align-items:center; gap:12px;}
+  .offer .eyebrow{color:var(--navy-deep);}
+  .offer h3{font-size:clamp(1.4rem,3vw,2rem); color:var(--navy-deep);}
+  .offer p{color:#3a2f10; font-size:0.9rem;}
+  .offer .btn-gold{background:var(--navy-deep); color:var(--gold-light); margin-top:10px;}
+  .offer .btn-gold:hover{background:var(--navy);}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--navy-deep); color:var(--white);}
+  .testimonials .section-head h2{color:var(--white);}
+  .testimonials .section-head p{color:rgba(255,255,255,0.65);}
+  .t-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:880px){ .t-grid{grid-template-columns:1fr;} }
+  .t-card{
+    background:var(--navy); border:1px solid rgba(201,162,75,0.2); border-radius:4px; padding:30px 26px;
+  }
+  .t-card .stars{color:var(--gold); letter-spacing:2px; margin-bottom:14px; font-size:0.9rem;}
+  .t-card p{font-size:0.92rem; color:rgba(255,255,255,0.82); font-style:italic;}
+  .t-card .who{margin-top:16px; font-size:0.78rem; color:var(--gold-light); letter-spacing:0.04em; font-style:normal;}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--cream);}
+  .faq-list{max-width:760px; margin:0 auto;}
+  details{
+    border-bottom:1px solid var(--line); padding:20px 4px;
+  }
+  details summary{
+    cursor:pointer; font-weight:700; color:var(--navy); list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:0.98rem;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{
+    content:"+"; color:var(--gold); font-size:1.3rem; font-weight:400; flex-shrink:0;
+    transition:transform .25s ease;
+  }
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{margin-top:12px; color:#586074; font-size:0.9rem; max-width:620px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--navy); color:var(--white);}
+  .contact .section-head h2{color:var(--white);}
+  .contact .section-head p{color:rgba(255,255,255,0.65);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-list li{
+    display:flex; gap:14px; padding:16px 0; border-top:1px solid rgba(201,162,75,0.18);
+  }
+  .contact-list li:first-child{border-top:none;}
+  .contact-list .ic{color:var(--gold); font-size:1.1rem; width:22px;}
+  .contact-list .lbl{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-light);}
+  .contact-list .val{font-size:0.95rem; color:var(--white); margin-top:3px;}
+  .map-box{
+    border:1px dashed rgba(201,162,75,0.5); border-radius:4px; min-height:280px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:rgba(255,255,255,0.02); text-align:center; padding:24px;
+  }
+  .map-box svg{width:34px; height:34px; stroke:var(--gold); fill:none;}
+  .map-box span{font-size:0.82rem; color:rgba(255,255,255,0.55); max-width:260px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-deep); color:rgba(255,255,255,0.6); padding:48px 0 28px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+    padding-bottom:28px; border-bottom:1px solid rgba(201,162,75,0.16);
+  }
+  .footer-brand{display:flex; align-items:center; gap:10px;}
+  .footer-brand img{height:34px;}
+  .footer-brand span{font-family:'Cinzel',serif; color:var(--white); font-size:0.95rem;}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{font-size:0.82rem; color:rgba(255,255,255,0.6); transition:color .2s;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding-top:22px; font-size:0.78rem;
+  }
+  .footer-bottom .tag{color:var(--gold-light); font-family:'Cinzel',serif; font-size:0.8rem;}
+  .cta-banner{
+    text-align:center; font-family:'Cinzel',serif; color:var(--gold-light); font-size:1rem;
+    padding-bottom:26px; letter-spacing:0.02em;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <a href="#home" class="nav-brand">
+    <img src="logo.png" alt="Royal Rinse Car Wash logo">
+    <span>ROYAL RINSE</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#how">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="#services" class="btn btn-gold" style="display:inline-flex; margin-top:10px;">Book Now</a>
+  </nav>
+  <a href="#services" class="btn btn-gold nav-cta">Book Your Wash</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <svg class="hero-arc" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="dim" d="M 60 260 C 320 90, 880 90, 1140 260" />
+    <path d="M 140 300 C 380 150, 820 150, 1060 300" />
+  </svg>
+  <div class="hero-inner">
+    <img src="logo.png" alt="" class="hero-logo">
+    <h1>Premium Shine. <em>Every Time.</em></h1>
+    <div class="tagline">ROYAL RINSE CAR WASH</div>
+    <p class="lede">Experience Bengaluru's next‑generation automatic car washing service — fast, affordable, eco‑friendly, and designed to keep your vehicle looking showroom fresh.</p>
+    <div class="hero-checks">
+      <span>Automatic Car Wash</span>
+      <span>Foam Wash &amp; Wax</span>
+      <span>Interior Vacuum Cleaning</span>
+      <span>Water‑Efficient Technology</span>
+      <span>Under 20 Minutes</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-gold">Book Your Wash Today</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow">About Us</div>
+      <h2>Welcome to Royal Rinse</h2>
+      <p>Royal Rinse Car Wash is a modern automatic car washing centre in Bengaluru, dedicated to providing premium cleaning solutions for every vehicle.</p>
+      <p>Our advanced automated washing system ensures a consistent, high‑quality clean while saving water and reducing service time. Whether you need a quick exterior wash or a complete car care package, Royal Rinse delivers exceptional results with convenience and professionalism.</p>
+      <p class="pull">We believe every vehicle deserves royal treatment.</p>
+    </div>
+    <div>
+      <div class="crest-frame">
+        <img src="logo.png" alt="Royal Rinse crest">
+      </div>
+      <p class="photo-note">Add real photos of your wash bay &amp; before/after vehicles here</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Services &amp; Pricing</div>
+      <h2>Choose Your Treatment</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="plan">
+        <div class="tier">TIER I</div>
+        <h3>Basic Wash</h3>
+        <div class="price"><sup>₹</sup>299</div>
+        <ul>
+          <li>High‑pressure rinse</li>
+          <li>Foam wash</li>
+          <li>Spot‑free rinse</li>
+          <li>Air drying</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Book This Wash</a>
+      </div>
+
+      <div class="plan">
+        <div class="tier">TIER II</div>
+        <h3>Premium Wash</h3>
+        <div class="price"><sup>₹</sup>499</div>
+        <ul>
+          <li>Everything in Basic Wash</li>
+          <li>Premium foam treatment</li>
+          <li>Tire cleaning</li>
+          <li>Dashboard dust cleaning</li>
+          <li>Enhanced drying</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Book This Wash</a>
+      </div>
+
+      <div class="plan featured">
+        <div class="tier">TIER III</div>
+        <h3>Deluxe Wash</h3>
+        <div class="price"><sup>₹</sup>799</div>
+        <ul>
+          <li>Everything in Premium Wash</li>
+          <li>Interior vacuum cleaning</li>
+          <li>Dashboard polishing</li>
+          <li>Glass cleaning</li>
+          <li>Tire shine treatment</li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">Book This Wash</a>
+      </div>
+
+      <div class="plan">
+        <div class="tier">MEMBERSHIP</div>
+        <h3>Monthly Plan</h3>
+        <div class="price"><sup>₹</sup>1999</div>
+        <ul>
+          <li>Unlimited basic washes</li>
+          <li>Priority service</li>
+          <li>Exclusive member discounts</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Join Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Royal Rinse</div>
+      <h2>Why Choose Royal Rinse?</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
+        <h4>Advanced Technology</h4>
+        <p>Our automated system provides uniform cleaning quality every time.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z"/></svg></div>
+        <h4>Water Conservation</h4>
+        <p>Efficient equipment reduces unnecessary water consumption.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4>Fast Service</h4>
+        <p>Complete wash process in approximately 15–20 minutes.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div>
+        <h4>Professional Quality</h4>
+        <p>Premium‑grade cleaning products and equipment.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 13.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 10h.01M15 10h.01"/></svg></div>
+        <h4>Customer Satisfaction</h4>
+        <p>Friendly staff and consistent service standards.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 3v18M7 7.5c0-1.5 2-2.5 5-2.5s5 1 5 2.5-2 2-5 2.5-5 1-5 2.5 2 2.5 5 2.5 5-1 5-2.5"/></svg></div>
+        <h4>Affordable Pricing</h4>
+        <p>High‑quality service at competitive prices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Process</div>
+      <h2>How It Works</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>Drive In</h4>
+        <p>Drive your vehicle into the wash bay.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>Foam &amp; Clean</h4>
+        <p>Our automated system applies foam and cleans your vehicle.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>High‑Pressure Rinse</h4>
+        <p>Removes dirt and contaminants completely.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4>Dry &amp; Shine</h4>
+        <p>Drying system leaves your vehicle spotless and shiny.</p>
+      </div>
+      <div class="step">
+        <div class="num">05</div>
+        <h4>Drive Away</h4>
+        <p>Enjoy a clean, fresh vehicle, royally rinsed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+  <div class="wrap">
+    <div class="eyebrow">Grand Opening Discount</div>
+    <h3>🔥 Get 20% OFF Your First Wash</h3>
+    <p>Offer valid for a limited time.</p>
+    <a href="#contact" class="btn btn-gold">Claim Your Offer</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Customer Testimonials</div>
+      <h2>What Our Customers Say</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="t-grid">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>"Fast service and excellent results. My car looks brand new every time."</p>
+        <div class="who">Verified Customer</div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>"Affordable pricing and very professional staff."</p>
+        <div class="who">Verified Customer</div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>"Best automatic car wash experience in Bengaluru."</p>
+        <div class="who">Verified Customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>How long does the wash take?</summary>
+        <p>Most washes are completed within 15–20 minutes.</p>
+      </details>
+      <details>
+        <summary>Is the wash safe for all car types?</summary>
+        <p>Yes, our system is designed for all passenger vehicles.</p>
+      </details>
+      <details>
+        <summary>Do I need an appointment?</summary>
+        <p>Walk‑ins are welcome, but appointments are recommended during peak hours.</p>
+      </details>
+      <details>
+        <summary>What payment methods are accepted?</summary>
+        <p>UPI, cash, credit cards, debit cards, and mobile wallets.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Contact Us</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li>
+          <div class="ic">📍</div>
+          <div>
+            <div class="lbl">Location</div>
+            <div class="val">Bengaluru, Karnataka</div>
+          </div>
+        </li>
+        <li>
+          <div class="ic">📞</div>
+          <div>
+            <div class="lbl">Phone</div>
+            <div class="val">+91 XXXXX XXXXX</div>
+          </div>
+        </li>
+        <li>
+          <div class="ic">📧</div>
+          <div>
+            <div class="lbl">Email</div>
+            <div class="val">info@royalrinse.in</div>
+          </div>
+        </li>
+        <li>
+          <div class="ic">🕒</div>
+          <div>
+            <div class="lbl">Business Hours</div>
+            <div class="val">Monday – Sunday, 7:00 AM – 9:00 PM</div>
+          </div>
+        </li>
+      </ul>
+      <div class="map-box">
+        <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>Embed your Google Maps location here so customers can find you at a glance.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Royal Rinse Car Wash logo">
+        <span>ROYAL RINSE CAR WASH</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Royal Rinse Car Wash © 2026</span>
+      <span class="tag">Premium Shine. Every Time.</span>
+    </div>
+  </div>
+  <div class="cta-banner">Book Your Wash Today and Experience the Royal Difference. 👑🚗✨</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
